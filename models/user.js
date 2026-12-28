@@ -9,6 +9,10 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true,
     },
+    watchlist: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Loan'
+    }],
 }, {timestamps: true})
 
 const User = mongoose.model('User', userSchema)
