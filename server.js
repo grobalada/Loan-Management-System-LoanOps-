@@ -13,7 +13,7 @@ const { MongoStore } = require('connect-mongo')
 const isSignedIn = require('./middleware/is-signed-in')
 const passUserToView = require('./middleware/pass-user-to-view')
 const authCtrl = require('./controllers/auth')
-
+const customersCtrl = require('./controllers/customers')
 
 // ---------- MONGODB CONNECTION ------------- //
 mongoose.connect(process.env.MONGODB_URI)
@@ -40,7 +40,7 @@ app.use(session({
 }))
 app.use(passUserToView)
 
-// ---------------- ROUTES ------------------- //
+// ---------------- AUTH ROUTES ------------------- //
 app.get('/', authCtrl.home)
 app.get('/auth/signup', authCtrl.showSignUpForm)
 app.post('/auth/signup', authCtrl.signUp)
@@ -48,6 +48,15 @@ app.get('/auth/signin', authCtrl.showSignInForm)
 app.post('/auth/signin', authCtrl.signIn)
 app.delete('/auth/signout', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
+
+// ---------------- CUSTOMERS ROUTES ------------------- //
+app.get('/customers',isSignedIn, customersCtrl.index )
+app.get('/customers/new', isSignedIn, customersCtrl.newCustomer )
+app.post('/customers', isSignedIn, customersCtrl.create )
+// app.get('/customers/:customerId',customersCtrl )
+// app.get('/customers/:customerId/edit',customersCtrl )
+// app.put('/customers/:customerId',customersCtrl )
+// app.delete('/customers/:customerId',customersCtrl )
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000

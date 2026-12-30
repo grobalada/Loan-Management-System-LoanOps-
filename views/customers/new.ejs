@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoanOps - Customer Registration</title>
+</head>
+<body>
+    <form action="/customers" method="post">
+        <label for="fullName">Full Name</label>
+        <input type="text" name="fullName" id="fullName" required>
+
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" >
+
+        <label for="phoneNumber">Phone Number</label>
+        <input type="tel" name="phoneNumber" id="phoneNumber" required>
+
+        <label for="customerReference">Customer Reference</label>
+        <input type="text" name="customerReference" id="customerReference" required>
+
+        <button type="submit">Submit</button>
+        <a href="/customers">Cancel</a>
+    </form>
+</body>
+</html>

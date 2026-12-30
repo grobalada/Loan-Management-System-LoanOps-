@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LoanOps - Customers</title>
+</head>
+<body>
+    <h1>Customers</h1>
+    <a href="/dashboard">Back to dashboard</a>
+    <a href="/customers/new">+ New Customer</a>
+    <table>
+        <thead>
+            <tr>
+                <th>Reference</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <%customers.forEach((customer) => {%>
+            <tr>
+                <td><%=customer.customerReference%></td>
+                <td><%=customer.fullName%></td>
+                <td><%=customer.email%></td>
+                <td><%=customer.phoneNumber%></td>
+                <td><a href="/customers/<%=customer._id%>">View link</a></td>
+            </tr>
+            <%})%>
+        </tbody>
+    </table>
+</body>
+</html>
